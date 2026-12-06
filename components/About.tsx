@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { Site } from "@/data/site";
 
 export function About({ content }: { content: Site }) {
-  const { ids, craftTitle, channelsTitle } = content.ui;
+  const { ids, craftTitle } = content.ui;
   const blocks = [content.why, content.story, content.experience, content.focus];
 
   return (
@@ -41,13 +41,6 @@ export function About({ content }: { content: Site }) {
               </li>
             ))}
           </ul>
-
-          <h2 className="mt-12 font-display text-sm tracking-tightest text-paper">
-            {channelsTitle}
-          </h2>
-          <p className="mt-4 text-[15px] leading-relaxed text-mute">
-            {content.channels.join(", ")}
-          </p>
         </div>
 
         <div className="grid gap-x-16 gap-y-14 sm:grid-cols-2">

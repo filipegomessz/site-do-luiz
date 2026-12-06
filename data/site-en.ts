@@ -49,9 +49,6 @@ export const siteEn: Site = {
 
   craft: ["Pacing and cuts", "Captions", "Sound and mixing", "Vertical format"],
 
-  // Nome próprio de canal não se traduz.
-  channels: ["Renato Cariani Cortes", "Cortes Primos Agro", "IngCut Cortes"],
-
   socials: {
     instagram: "",
     youtube: "",
@@ -71,7 +68,6 @@ export const siteEn: Site = {
     },
 
     craftTitle: "What I handle",
-    channelsTitle: "Channels",
 
     contact: {
       heading: "Got content to cut?",

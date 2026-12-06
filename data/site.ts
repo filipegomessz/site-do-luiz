@@ -55,9 +55,6 @@ export const site = {
   // Lista seca, sem card e sem frase de propaganda embaixo.
   craft: ["Ritmo e corte", "Legendas", "Som e mixagem", "Formato vertical"],
 
-  // ----- CANAIS ATENDIDOS -----
-  channels: ["Renato Cariani Cortes", "Cortes Primos Agro", "IngCut Cortes"],
-
   // ----- REDES (opcional) — deixe "" para esconder -----
   socials: {
     instagram: "",
@@ -83,7 +80,6 @@ export const site = {
     },
 
     craftTitle: "O que eu cuido",
-    channelsTitle: "Canais",
 
     contact: {
       heading: "Tem conteúdo pra cortar?",
