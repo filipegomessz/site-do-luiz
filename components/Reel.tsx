@@ -48,7 +48,10 @@ export function Reel({ content }: { content: Site }) {
         onKeyDown={onKeyDown}
         tabIndex={0}
         className="mx-auto"
-        style={{ width: "min(88vw, 42vh, 25rem)" }}
+        /* Largura amarrada à ALTURA da tela (36vh): é o que mantém o quadro
+           inteiro e a linha do tempo acima da dobra, em vez de o 9:16 crescer
+           até passar do rodapé. */
+        style={{ width: "min(86vw, 36vh, 22rem)" }}
       >
         {/* A janela. Fio de 1px no lugar de borda arredondada com sombra. */}
         <div
