@@ -32,7 +32,7 @@ export function CopyEmail({
 
   return (
     <button type="button" onClick={copy} className={className}>
-      {copied ? content.ui.emailCopied : children}
+      {copied ? content.ui.contact.copied : children}
     </button>
   );
 }

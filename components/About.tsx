@@ -1,37 +1,67 @@
+import Image from "next/image";
 import type { Site } from "@/data/site";
-import { Reveal } from "./Reveal";
 
 export function About({ content }: { content: Site }) {
-  const { ids, aboutSection } = content.ui;
-  const blocks = [content.why, content.story, content.experience];
+  const { ids, craftTitle, channelsTitle } = content.ui;
+  const blocks = [content.why, content.story, content.experience, content.focus];
 
   return (
-    <section id={ids.about} className="mx-auto max-w-6xl px-6 py-28">
-      <Reveal>
-        <p className="text-sm font-semibold uppercase tracking-widest text-brand">
-          {aboutSection.label}
-        </p>
-        <h2 className="mt-3 max-w-2xl font-display text-3xl font-bold text-white sm:text-4xl">
-          {aboutSection.heading}
-        </h2>
-      </Reveal>
+    <section
+      id={ids.about}
+      className="mx-auto max-w-[86rem] scroll-mt-20 px-6 py-24 sm:px-12 sm:py-32"
+    >
+      <div className="grid gap-16 lg:grid-cols-[20rem_1fr] lg:gap-24">
+        <div>
+          {content.photo && (
+            <div
+              className="relative w-full border border-rule"
+              style={{ aspectRatio: "3 / 4" }}
+            >
+              <Image
+                src={content.photo}
+                alt={content.name}
+                fill
+                sizes="(max-width: 1024px) 70vw, 20rem"
+                className="object-cover"
+                priority
+              />
+            </div>
+          )}
 
-      <div className="mt-16 grid gap-10 md:grid-cols-3">
-        {blocks.map((b, i) => (
-          <Reveal key={b.title} delay={i * 0.1}>
-            <div className="group h-full rounded-2xl border border-white/5 bg-white/[0.02] p-7 transition-colors hover:border-brand/30">
-              <span className="font-display text-5xl font-bold text-white/10 transition-colors group-hover:text-brand/40">
-                0{i + 1}
-              </span>
-              <h3 className="mt-4 font-display text-xl font-semibold text-white">
+          <h2 className="mt-12 font-display text-sm tracking-tightest text-paper">
+            {craftTitle}
+          </h2>
+          <ul className="mt-4 border-t border-rule">
+            {content.craft.map((c) => (
+              <li
+                key={c}
+                className="border-b border-rule py-3 text-[15px] text-mute"
+              >
+                {c}
+              </li>
+            ))}
+          </ul>
+
+          <h2 className="mt-12 font-display text-sm tracking-tightest text-paper">
+            {channelsTitle}
+          </h2>
+          <p className="mt-4 text-[15px] leading-relaxed text-mute">
+            {content.channels.join(", ")}
+          </p>
+        </div>
+
+        <div className="grid gap-x-16 gap-y-14 sm:grid-cols-2">
+          {blocks.map((b) => (
+            <div key={b.title}>
+              <h2 className="font-display text-xl tracking-tightest text-paper">
                 {b.title}
-              </h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-zinc-400">
+              </h2>
+              <p className="mt-4 max-w-[48ch] text-[15px] leading-[1.75] text-mute">
                 {b.body}
               </p>
             </div>
-          </Reveal>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );

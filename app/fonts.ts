@@ -1,17 +1,18 @@
-import { Inter, Sora } from "next/font/google";
+import { Archivo, Archivo_Black } from "next/font/google";
 
-const inter = Inter({
+// Uma superfamília só. O contraste vem do peso, não de duas fontes brigando.
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600"],
+  variable: "--font-text",
   display: "swap",
 });
 
-const sora = Sora({
+const archivoBlack = Archivo_Black({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["400"],
   variable: "--font-display",
   display: "swap",
 });
 
-// As duas línguas usam as mesmas fontes.
-export const fontVars = `${inter.variable} ${sora.variable}`;
+export const fontVars = `${archivo.variable} ${archivoBlack.variable}`;
