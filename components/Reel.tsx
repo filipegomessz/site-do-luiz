@@ -67,10 +67,10 @@ export function Reel({ content }: { content: Site }) {
                 : { duration: 0.78, ease: [0.16, 1, 0.3, 1] }
             }
           >
+            {/* overflow-hidden na célula é obrigatório: o iframe é 108% e
+                transborda 4% pra cada lado. Sem esse recorte, a sobra do clipe
+                vizinho aparece como uma faixa vertical na beirada da janela. */}
             {clips.map((src, n) => (
-              {/* overflow-hidden aqui é obrigatório: o iframe abaixo é 108% e
-                  transborda 4% pra cada lado. Sem o recorte na célula, a sobra
-                  do clipe vizinho aparece como uma faixa na beirada da janela. */}
               <div key={src} className="relative h-full w-full shrink-0 overflow-hidden">
                 <iframe
                   src={live === n ? `${src}?autoplay=1` : src}
